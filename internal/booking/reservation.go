@@ -19,5 +19,5 @@ type Reservation struct {
 	GuestCount       int               `json:"guest_count"`
 	Status           ReservationStatus `json:"status"`
 	CreatedAt        time.Time         `json:"created_at"`
-	Updatedt         time.Time         `json:"updated_at"`
+	UpdatedAt        time.Time         `json:"updated_at"`
 }

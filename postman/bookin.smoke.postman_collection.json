@@ -1,0 +1,1033 @@
+{
+  "info": {
+    "name": "Bookin - API checks",
+    "description": "Smoke and validation checks plus a booking lifecycle folder. Running the booking folder or whole collection creates THREE confirmed test reservations. Use a dedicated test database with four standard houses (capacity 4), one big house (capacity 8), and a free test date window. There is no cancellation endpoint. Change all three booking date variables to a fresh window before repeating; preflight stops the runner if the inventory or availability does not match. Run folders in their saved order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "bookingCheckIn",
+      "value": "2099-12-20"
+    },
+    {
+      "key": "bookingCheckOut",
+      "value": "2099-12-23"
+    },
+    {
+      "key": "adjacentCheckOut",
+      "value": "2099-12-26"
+    }
+  ],
+  "item": [
+    {
+      "name": "Smoke and validation",
+      "description": "Original 26 requests: reads and invalid reservation payloads.",
+      "item": [
+        {
+          "name": "List houses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/houses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"House inventory shape\", () => { const houses = pm.response.json(); pm.expect(houses).to.be.an(\"array\"); houses.forEach(h => { pm.expect(h.id).to.be.a(\"number\").above(0); pm.expect(h.type).to.be.oneOf([\"standard\", \"big\"]); pm.expect(h.capacity).to.be.a(\"number\").above(0); }); });",
+                  "pm.collectionVariables.set(\"inventory\", JSON.stringify(pm.response.json()));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Legacy house route matches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/houses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"House inventory shape\", () => { const houses = pm.response.json(); pm.expect(houses).to.be.an(\"array\"); houses.forEach(h => { pm.expect(h.id).to.be.a(\"number\").above(0); pm.expect(h.type).to.be.oneOf([\"standard\", \"big\"]); pm.expect(h.capacity).to.be.a(\"number\").above(0); }); });",
+                  "pm.test(\"Route aliases match\", () => pm.expect(pm.response.json()).to.deep.equal(JSON.parse(pm.collectionVariables.get(\"inventory\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability for 1 guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Availability respects capacity and inventory\", () => { const body = pm.response.json(); const houses = JSON.parse(pm.collectionVariables.get(\"inventory\")); pm.expect(Object.keys(body).sort()).to.deep.equal([\"big\", \"standard\"]); for (const type of [\"standard\", \"big\"]) { pm.expect(Number.isInteger(body[type])).to.equal(true); pm.expect(body[type]).to.be.within(0, houses.filter(h => h.type === type && h.capacity >= 1).length); } });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability for 4 guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Availability respects capacity and inventory\", () => { const body = pm.response.json(); const houses = JSON.parse(pm.collectionVariables.get(\"inventory\")); pm.expect(Object.keys(body).sort()).to.deep.equal([\"big\", \"standard\"]); for (const type of [\"standard\", \"big\"]) { pm.expect(Number.isInteger(body[type])).to.equal(true); pm.expect(body[type]).to.be.within(0, houses.filter(h => h.type === type && h.capacity >= 4).length); } });",
+                  "pm.collectionVariables.set(\"initialAvailability\", pm.response.text());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability for 5 guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=5"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Availability respects capacity and inventory\", () => { const body = pm.response.json(); const houses = JSON.parse(pm.collectionVariables.get(\"inventory\")); pm.expect(Object.keys(body).sort()).to.deep.equal([\"big\", \"standard\"]); for (const type of [\"standard\", \"big\"]) { pm.expect(Number.isInteger(body[type])).to.equal(true); pm.expect(body[type]).to.be.within(0, houses.filter(h => h.type === type && h.capacity >= 5).length); } });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability for 8 guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=8"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Availability respects capacity and inventory\", () => { const body = pm.response.json(); const houses = JSON.parse(pm.collectionVariables.get(\"inventory\")); pm.expect(Object.keys(body).sort()).to.deep.equal([\"big\", \"standard\"]); for (const type of [\"standard\", \"big\"]) { pm.expect(Number.isInteger(body[type])).to.equal(true); pm.expect(body[type]).to.be.within(0, houses.filter(h => h.type === type && h.capacity >= 8).length); } });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability for 9 guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=9"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Availability respects capacity and inventory\", () => { const body = pm.response.json(); const houses = JSON.parse(pm.collectionVariables.get(\"inventory\")); pm.expect(Object.keys(body).sort()).to.deep.equal([\"big\", \"standard\"]); for (const type of [\"standard\", \"big\"]) { pm.expect(Number.isInteger(body[type])).to.equal(true); pm.expect(body[type]).to.be.within(0, houses.filter(h => h.type === type && h.capacity >= 9).length); } });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing parameters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing check-in",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_out=2099-12-13&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing check-out",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid calendar date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-02-30&check_out=2099-03-03&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Same-day departure",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-10&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reversed stay",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-13&check_out=2099-12-10&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Past check-in",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2000-01-01&check_out=2000-01-03&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zero guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Negative guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=-1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fractional guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=1.5"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed reservation JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown house type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"house_type\":\"unknown\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"+15555550123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing phone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Whitespace phone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"   \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Phone too long",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"111111111111111111111111111111111\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid reservation dates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-10\",\"guest_count\":4,\"guest_phone_number\":\"+15555550123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zero reservation guests",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":0,\"guest_phone_number\":\"+15555550123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing reservation fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Error message\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability unchanged after rejected reservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Rejected requests preserve availability\", () => pm.expect(pm.response.json()).to.deep.equal(JSON.parse(pm.collectionVariables.get(\"initialAvailability\"))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Booking lifecycle - creates reservations",
+      "description": "Run this folder in order with one iteration. Creates a standard stay, a big stay, and an adjacent big stay. Use a dedicated test database and fresh dates. Reservation IDs are retained in collection variables for inspection. No automatic cleanup is available.",
+      "item": [
+        {
+          "name": "01 - Verify booking test inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/houses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.collectionVariables.unset(\"standardTestReservation\"); pm.collectionVariables.unset(\"bigTestReservation\"); pm.collectionVariables.unset(\"adjacentTestReservation\");",
+                  "const houses = pm.response.json();",
+                  "const valid = pm.response.code === 200 && Array.isArray(houses) && houses.length === 5 && houses.filter(h => h.type === \"standard\" && h.capacity === 4).length === 4 && houses.filter(h => h.type === \"big\" && h.capacity === 8).length === 1;",
+                  "pm.test(\"Seeded inventory: four standard houses and one big house\", () => pm.expect(valid).to.equal(true));",
+                  "if (valid) pm.collectionVariables.set(\"bookingInventory\", JSON.stringify(houses)); else pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Verify entire test window is free",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckIn}}&check_out={{adjacentCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:4,big:1}));",
+                  "const dates = [\"bookingCheckIn\",\"bookingCheckOut\",\"adjacentCheckOut\"].map(key => pm.variables.get(key));",
+                  "const validDates = dates.every(d => /^\\d{4}-\\d{2}-\\d{2}$/.test(d)) && dates[0] < dates[1] && dates[1] < dates[2];",
+                  "pm.test(\"Test dates are ordered calendar dates\", () => pm.expect(validDates).to.equal(true));",
+                  "if (!validDates || pm.response.code !== 200 || pm.response.json().standard !== 4 || pm.response.json().big !== 1) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Create a standard reservation - 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_type\": \"standard\",\n  \"check_in\": \"{{bookingCheckIn}}\",\n  \"check_out\": \"{{bookingCheckOut}}\",\n  \"guest_count\": 4,\n  \"guest_phone_number\": \"+15555550123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "const reservation = pm.response.json();",
+                  "pm.test(\"Confirmed reservation matches input\", () => { pm.expect(reservation.id).to.be.a(\"number\").above(0); pm.expect(reservation.status).to.equal(\"confirmed\"); pm.expect(reservation.check_in).to.equal(pm.variables.get(\"bookingCheckIn\")); pm.expect(reservation.check_out).to.equal(pm.variables.get(\"bookingCheckOut\")); pm.expect(reservation.guest_count).to.equal(4); pm.expect(reservation.guest_phone_number).to.equal(\"+15555550123\"); });",
+                  "pm.test(\"Assigned house has requested type and capacity\", () => { const houses = JSON.parse(pm.collectionVariables.get(\"bookingInventory\")); const house = houses.find(h => h.id === reservation.house_id); pm.expect(house).to.be.an(\"object\"); pm.expect(house.type).to.equal(\"standard\"); pm.expect(house.capacity).to.be.at.least(4); });",
+                  "pm.test(\"UTC audit timestamps\", () => { for (const key of [\"created_at\",\"updated_at\"]) { pm.expect(reservation[key]).to.match(/Z$/); pm.expect(Number.isNaN(Date.parse(reservation[key]))).to.equal(false); } });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"standardTestReservation\", JSON.stringify(reservation));",
+                  "if (pm.response.code !== 201) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Standard availability decreases",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckIn}}&check_out={{bookingCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:3,big:1}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Create a big reservation - 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_type\": \"big\",\n  \"check_in\": \"{{bookingCheckIn}}\",\n  \"check_out\": \"{{bookingCheckOut}}\",\n  \"guest_count\": 8,\n  \"guest_phone_number\": \"+15555550123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "const reservation = pm.response.json();",
+                  "pm.test(\"Confirmed reservation matches input\", () => { pm.expect(reservation.id).to.be.a(\"number\").above(0); pm.expect(reservation.status).to.equal(\"confirmed\"); pm.expect(reservation.check_in).to.equal(pm.variables.get(\"bookingCheckIn\")); pm.expect(reservation.check_out).to.equal(pm.variables.get(\"bookingCheckOut\")); pm.expect(reservation.guest_count).to.equal(8); pm.expect(reservation.guest_phone_number).to.equal(\"+15555550123\"); });",
+                  "pm.test(\"Assigned house has requested type and capacity\", () => { const houses = JSON.parse(pm.collectionVariables.get(\"bookingInventory\")); const house = houses.find(h => h.id === reservation.house_id); pm.expect(house).to.be.an(\"object\"); pm.expect(house.type).to.equal(\"big\"); pm.expect(house.capacity).to.be.at.least(8); });",
+                  "pm.test(\"UTC audit timestamps\", () => { for (const key of [\"created_at\",\"updated_at\"]) { pm.expect(reservation[key]).to.match(/Z$/); pm.expect(Number.isNaN(Date.parse(reservation[key]))).to.equal(false); } });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"bigTestReservation\", JSON.stringify(reservation));",
+                  "if (pm.response.code !== 201) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Big house is now sold out",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckIn}}&check_out={{bookingCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:3,big:0}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Reject overlapping big reservation - 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_type\": \"big\",\n  \"check_in\": \"{{bookingCheckIn}}\",\n  \"check_out\": \"{{bookingCheckOut}}\",\n  \"guest_count\": 8,\n  \"guest_phone_number\": \"+15555550123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Conflict error\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);",
+                  "if (pm.response.code !== 409) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 - Conflict preserves availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckIn}}&check_out={{bookingCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:3,big:0}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 - Adjacent stay is initially free",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckOut}}&check_out={{adjacentCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:4,big:1}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 - Create adjacent big reservation - 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_type\": \"big\",\n  \"check_in\": \"{{bookingCheckOut}}\",\n  \"check_out\": \"{{adjacentCheckOut}}\",\n  \"guest_count\": 8,\n  \"guest_phone_number\": \"+15555550123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "const reservation = pm.response.json();",
+                  "pm.test(\"Confirmed reservation matches input\", () => { pm.expect(reservation.id).to.be.a(\"number\").above(0); pm.expect(reservation.status).to.equal(\"confirmed\"); pm.expect(reservation.check_in).to.equal(pm.variables.get(\"bookingCheckOut\")); pm.expect(reservation.check_out).to.equal(pm.variables.get(\"adjacentCheckOut\")); pm.expect(reservation.guest_count).to.equal(8); pm.expect(reservation.guest_phone_number).to.equal(\"+15555550123\"); });",
+                  "pm.test(\"Assigned house has requested type and capacity\", () => { const houses = JSON.parse(pm.collectionVariables.get(\"bookingInventory\")); const house = houses.find(h => h.id === reservation.house_id); pm.expect(house).to.be.an(\"object\"); pm.expect(house.type).to.equal(\"big\"); pm.expect(house.capacity).to.be.at.least(8); });",
+                  "pm.test(\"UTC audit timestamps\", () => { for (const key of [\"created_at\",\"updated_at\"]) { pm.expect(reservation[key]).to.match(/Z$/); pm.expect(Number.isNaN(Date.parse(reservation[key]))).to.equal(false); } });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"adjacentTestReservation\", JSON.stringify(reservation));",
+                  "if (pm.response.code !== 201) pm.execution.setNextRequest(null);",
+                  "pm.test(\"Same house accepts arrival on previous checkout date\", () => { const previous = JSON.parse(pm.collectionVariables.get(\"bigTestReservation\")); pm.expect(reservation.house_id).to.equal(previous.house_id); pm.expect(reservation.check_in).to.equal(previous.check_out); pm.expect(reservation.id).not.to.equal(previous.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 - Adjacent booking consumes big availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckOut}}&check_out={{adjacentCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:4,big:0}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 - Original stay availability remains unchanged",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/availability?check_in={{bookingCheckIn}}&check_out={{bookingCheckOut}}&guests=4"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:3,big:0}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

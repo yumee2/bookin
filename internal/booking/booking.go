@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 )
 
 type HouseRepository interface {
@@ -13,11 +14,22 @@ type HouseRepository interface {
 }
 
 type BookingService struct {
-	houseRepo HouseRepository
+	houseRepo       HouseRepository
+	reservationRepo ReservationRepository
+	location        *time.Location
+	now             func() time.Time
 }
 
-func NewBookingService(repo HouseRepository) *BookingService {
-	return &BookingService{houseRepo: repo}
+type Repository interface {
+	HouseRepository
+	ReservationRepository
+}
+
+func NewBookingService(repo Repository, location *time.Location) *BookingService {
+	if location == nil {
+		location = time.UTC
+	}
+	return &BookingService{houseRepo: repo, reservationRepo: repo, location: location, now: time.Now}
 }
 
 func (b *BookingService) GetHouses(ctx context.Context) ([]House, error) {

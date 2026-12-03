@@ -1,6 +1,9 @@
 package postgres
 
-import "time"
+import (
+	"time"
+	"yumee/booking/internal/booking"
+)
 
 type ReservationModel struct {
 	ID               int        `gorm:"primaryKey;autoIncrement"`
@@ -18,4 +21,18 @@ type ReservationModel struct {
 // To implement Tabler interaface and rename the table in postgres
 func (ReservationModel) TableName() string {
 	return "reservations"
+}
+
+func toReservation(reservationModel ReservationModel) booking.Reservation {
+	return booking.Reservation{
+		ID:               reservationModel.ID,
+		HouseID:          reservationModel.HouseID,
+		GuestPhoneNumber: reservationModel.GuestPhoneNumber,
+		CheckIn:          reservationModel.CheckIn,
+		CheckOut:         reservationModel.CheckOut,
+		GuestCount:       reservationModel.GuestCount,
+		Status:           booking.ReservationStatus(reservationModel.Status),
+		CreatedAt:        reservationModel.CreatedAt,
+		UpdatedAt:        reservationModel.UpdatedAt,
+	}
 }

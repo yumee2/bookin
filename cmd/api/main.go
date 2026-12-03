@@ -27,7 +27,7 @@ func main() {
 		log.Fatalf("connect to postgres: %v", err)
 	}
 
-	service := booking.NewBookingService(repo)
+	service := booking.NewBookingService(repo, cfg.PropertyLocation)
 	router := httpapi.NewRouter(service)
 
 	if err := router.Run(cfg.HTTPAddr); err != nil {

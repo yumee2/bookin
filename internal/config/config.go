@@ -8,11 +8,14 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
+	_ "time/tzdata"
 )
 
 type Config struct {
-	HTTPAddr    string
-	DatabaseURL string
+	HTTPAddr         string
+	DatabaseURL      string
+	PropertyLocation *time.Location
 }
 
 // Load reads environment variables. It does not load .env files.
@@ -24,6 +27,15 @@ func Load() (Config, error) {
 	if cfg.HTTPAddr == "" {
 		cfg.HTTPAddr = ":8080"
 	}
+	timezone := os.Getenv("PROPERTY_TIMEZONE")
+	if timezone == "" {
+		timezone = "Asia/Barnaul"
+	}
+	location, err := time.LoadLocation(timezone)
+	if err != nil {
+		return Config{}, fmt.Errorf("invalid PROPERTY_TIMEZONE: %w", err)
+	}
+	cfg.PropertyLocation = location
 
 	_, port, err := net.SplitHostPort(cfg.HTTPAddr)
 	if err != nil {

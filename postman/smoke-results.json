@@ -1,0 +1,4937 @@
+{
+  "run": {
+    "meta": {
+      "collectionId": "4a5ad9ed-fea6-48c5-9e62-266872710527",
+      "collectionName": "Bookin - smoke and validation",
+      "started": 1796284846794,
+      "completed": 1796284848147,
+      "duration": 1353
+    },
+    "summary": {
+      "iterations": {
+        "executed": 1,
+        "errors": 0
+      },
+      "executedRequests": {
+        "executed": 26,
+        "errors": 0
+      },
+      "prerequestScripts": {
+        "executed": 0,
+        "errors": 0
+      },
+      "postresponseScripts": {
+        "executed": 26,
+        "errors": 0
+      },
+      "tests": {
+        "executed": 79,
+        "failed": 0,
+        "passed": 79,
+        "skipped": 0
+      },
+      "timeStats": {
+        "responseAverage": 4.846153846153846,
+        "responseMin": 2,
+        "responseMax": 32,
+        "responseStandardDeviation": 6.273830308954979
+      }
+    },
+    "executions": [
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "ee4e1ada-075d-44e5-86b1-de4d83659500",
+          "name": "List houses",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "houses"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5d8cb614-f510-4c8f-a902-8b24c690c141",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "ae53cf38-e3c6-4fe9-8d30-b7a9d24b9c2c",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:46 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "196"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              52,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              53,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              98,
+              105,
+              103,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              56,
+              125,
+              93
+            ]
+          },
+          "cookies": [],
+          "responseTime": 19,
+          "responseSize": 196,
+          "downloadedBytes": 196
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "House inventory shape",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "f1ca4e9e-1056-49c7-9738-7475be42ca1e",
+          "name": "Legacy house route matches",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "houses"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e1644649-2dc7-4e98-b72c-13ca43c8dcda",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "17d0c40d-b872-4f7f-b3f8-cd51f483c29b",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:46 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "196"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              52,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              52,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              53,
+              44,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              98,
+              105,
+              103,
+              34,
+              44,
+              34,
+              99,
+              97,
+              112,
+              97,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              56,
+              125,
+              93
+            ]
+          },
+          "cookies": [],
+          "responseTime": 4,
+          "responseSize": 196,
+          "downloadedBytes": 196
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "House inventory shape",
+            "status": "passed"
+          },
+          {
+            "name": "Route aliases match",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "73f08cd5-f85d-4b6e-832b-51421e042bc1",
+          "name": "Availability for 1 guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "1"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "16b517d5-9a57-4fc0-8297-07d33f3be84f",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "9caf79b5-6b58-466c-b131-25d14a942ef2",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:46 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "22"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              98,
+              105,
+              103,
+              34,
+              58,
+              49,
+              44,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              58,
+              52,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 32,
+          "responseSize": 22,
+          "downloadedBytes": 22
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Availability respects capacity and inventory",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "93834472-cb3d-4298-b907-e89e4fa84d01",
+          "name": "Availability for 4 guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "47a8e158-1823-4534-bfba-795ea7e03c4b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "5ab0f229-097f-4d7a-8864-3d4505ac7b60",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "22"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              98,
+              105,
+              103,
+              34,
+              58,
+              49,
+              44,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              58,
+              52,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 5,
+          "responseSize": 22,
+          "downloadedBytes": 22
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Availability respects capacity and inventory",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "75ed4338-a0da-4f38-acd6-043e33a4a95d",
+          "name": "Availability for 5 guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "5"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "acfd10de-1664-43db-8469-cdb8296c12ec",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "97aa6b66-5bf6-4c16-a98f-3f8051ae32c5",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "22"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              98,
+              105,
+              103,
+              34,
+              58,
+              49,
+              44,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              58,
+              48,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 4,
+          "responseSize": 22,
+          "downloadedBytes": 22
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Availability respects capacity and inventory",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "a600bf00-501b-4281-9e39-d4047e907925",
+          "name": "Availability for 8 guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "8"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "daa18a90-b998-4ee7-b2f0-300514b45936",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "c1a3c4da-a43b-4e7d-86a0-2806f763b755",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "22"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              98,
+              105,
+              103,
+              34,
+              58,
+              49,
+              44,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              58,
+              48,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 22,
+          "downloadedBytes": 22
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Availability respects capacity and inventory",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "90db6c63-00f8-4790-99e4-5701d4314b93",
+          "name": "Availability for 9 guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "9"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "26d6089b-4bc6-4db8-9704-411698e66c04",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "06f5313f-eb60-48f5-8348-c5071da88c49",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "22"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              98,
+              105,
+              103,
+              34,
+              58,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              58,
+              48,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 4,
+          "responseSize": 22,
+          "downloadedBytes": 22
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Availability respects capacity and inventory",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "3e711e21-63a8-4b3b-aec1-b70fceb066d5",
+          "name": "Missing parameters",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "",
+                "value": null
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "42427d0b-faac-4807-9590-7ca9e9b96bf0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "3a64a88e-8493-4da6-9efe-5e078b7d32ae",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "45"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              103,
+              117,
+              101,
+              115,
+              116,
+              115,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              97,
+              32,
+              112,
+              111,
+              115,
+              105,
+              116,
+              105,
+              118,
+              101,
+              32,
+              105,
+              110,
+              116,
+              101,
+              103,
+              101,
+              114,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 45,
+          "downloadedBytes": 45
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "0eadd251-6fa8-4888-b38d-cc9fc8f15516",
+          "name": "Missing check-in",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5eca1027-4185-45af-a1ee-47828129e1ad",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "ce521fb3-5242-45b6-a4f9-6308f6bf02eb",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "65"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              105,
+              110,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              89,
+              89,
+              89,
+              89,
+              45,
+              77,
+              77,
+              45,
+              68,
+              68,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 5,
+          "responseSize": 65,
+          "downloadedBytes": 65
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "6a4d8901-2850-44d8-b6ed-7cb110834f30",
+          "name": "Missing check-out",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5ddf4fb9-227a-46cd-b5fe-1b51e85f31b3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "3b0f6cd4-0e93-4d5c-8183-4081d9857d07",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "66"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              111,
+              117,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              89,
+              89,
+              89,
+              89,
+              45,
+              77,
+              77,
+              45,
+              68,
+              68,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 66,
+          "downloadedBytes": 66
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "cb99ad97-949e-4410-ba79-d373c8cc90e5",
+          "name": "Invalid calendar date",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-02-30"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-03-03"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ad882fd0-0795-495b-9d91-c8e40cf2abe8",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "0de197ca-9c81-4a4c-aa48-f8d8e1276c54",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "65"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              105,
+              110,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              89,
+              89,
+              89,
+              89,
+              45,
+              77,
+              77,
+              45,
+              68,
+              68,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 2,
+          "responseSize": 65,
+          "downloadedBytes": 65
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "b2e6fca7-9dec-45a7-a1b1-590269b96ad0",
+          "name": "Same-day departure",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a30ac9f8-2cb9-494c-af7a-ba78166a7985",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "43bdc646-55d8-4e9a-b4c3-e382a7a3aa2c",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "70"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              111,
+              117,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              97,
+              102,
+              116,
+              101,
+              114,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              105,
+              110,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 2,
+          "responseSize": 70,
+          "downloadedBytes": 70
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "baa62927-24e8-4685-8a34-6a8edb2846b1",
+          "name": "Reversed stay",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b2643b62-c35a-45cd-9902-17d420d764a1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "f035523d-9a80-4a9f-adc0-6b13643841c6",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "70"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              111,
+              117,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              97,
+              102,
+              116,
+              101,
+              114,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              105,
+              110,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 70,
+          "downloadedBytes": 70
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "d92f9c35-7a2c-4712-b7e6-b4a71d672dc1",
+          "name": "Past check-in",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2000-01-01"
+              },
+              {
+                "key": "check_out",
+                "value": "2000-01-03"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1e73ad99-2008-4d31-83a1-e7f2baa2b149",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "9dc26a7d-a37b-4db4-8711-c303e504ba50",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "85"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              105,
+              110,
+              32,
+              99,
+              97,
+              110,
+              110,
+              111,
+              116,
+              32,
+              98,
+              101,
+              32,
+              98,
+              101,
+              102,
+              111,
+              114,
+              101,
+              32,
+              116,
+              111,
+              100,
+              97,
+              121,
+              32,
+              97,
+              116,
+              32,
+              116,
+              104,
+              101,
+              32,
+              112,
+              114,
+              111,
+              112,
+              101,
+              114,
+              116,
+              121,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 85,
+          "downloadedBytes": 85
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "ad7ed014-84f8-48ac-8346-0fe5644e73f7",
+          "name": "Zero guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "0"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7ae48041-dfbf-4af2-9b9a-e7a353bd9b5a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "51139d43-13b8-49e9-9848-eddf872f754b",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "66"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              103,
+              117,
+              101,
+              115,
+              116,
+              95,
+              99,
+              111,
+              117,
+              110,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              112,
+              111,
+              115,
+              105,
+              116,
+              105,
+              118,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 66,
+          "downloadedBytes": 66
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "ea734cc7-fd81-4f66-89b0-63d6896240d8",
+          "name": "Negative guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "-1"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4b15e4c7-9ee8-48d3-8917-59bf7f8b12ca",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "5ecb3c26-36d7-4c90-b756-310275cacd02",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "66"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              103,
+              117,
+              101,
+              115,
+              116,
+              95,
+              99,
+              111,
+              117,
+              110,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              112,
+              111,
+              115,
+              105,
+              116,
+              105,
+              118,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 66,
+          "downloadedBytes": 66
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "dfe12288-3f1c-4fe8-8e68-9ec7549ed5e3",
+          "name": "Fractional guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "1.5"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4cffb6ba-0ab2-4ba7-b147-5acc7ab8942e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "4e1ef800-68bb-4b6d-b346-b74a77c44a04",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "45"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              103,
+              117,
+              101,
+              115,
+              116,
+              115,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              97,
+              32,
+              112,
+              111,
+              115,
+              105,
+              116,
+              105,
+              118,
+              101,
+              32,
+              105,
+              110,
+              116,
+              101,
+              103,
+              101,
+              114,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 45,
+          "downloadedBytes": 45
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "e424ef14-9cfe-4617-981a-f1223e1c7c50",
+          "name": "Malformed reservation JSON",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "059bb189-0a1c-452a-adb1-d109f756f075",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "1",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "5864487c-4132-4ad6-a98e-f7936f0afb65",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "36"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              74,
+              83,
+              79,
+              78,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 36,
+          "downloadedBytes": 36
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "48512580-48b1-4467-942c-f77a8d793cfb",
+          "name": "Unknown house type",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3a2abd66-d4d3-4e8e-b8a2-7daed3ad0858",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "125",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"house_type\":\"unknown\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"+15555550123\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "a2737ed5-b050-47c3-bfd7-b3f9622d2a42",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "72"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              104,
+              111,
+              117,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              32,
+              111,
+              114,
+              32,
+              98,
+              105,
+              103,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 72,
+          "downloadedBytes": 72
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "f3e60a4c-5598-4d89-bd53-50b8db6af3a1",
+          "name": "Missing phone",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0badd917-c9ca-44ea-8480-9193ac3dfa76",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "114",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "7754f955-5f9f-44d2-9448-658f08e04eda",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "88"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              103,
+              117,
+              101,
+              115,
+              116,
+              95,
+              112,
+              104,
+              111,
+              110,
+              101,
+              95,
+              110,
+              117,
+              109,
+              98,
+              101,
+              114,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              99,
+              111,
+              110,
+              116,
+              97,
+              105,
+              110,
+              32,
+              49,
+              32,
+              116,
+              111,
+              32,
+              51,
+              50,
+              32,
+              99,
+              104,
+              97,
+              114,
+              97,
+              99,
+              116,
+              101,
+              114,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 88,
+          "downloadedBytes": 88
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "24956579-8cfa-4768-b792-53491dc801b1",
+          "name": "Whitespace phone",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "277d064e-1f7a-4983-a182-5b7d2387a951",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "117",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"   \"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "dc06ed7d-2067-4ecf-b67a-5a7f34b6815b",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "88"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              103,
+              117,
+              101,
+              115,
+              116,
+              95,
+              112,
+              104,
+              111,
+              110,
+              101,
+              95,
+              110,
+              117,
+              109,
+              98,
+              101,
+              114,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              99,
+              111,
+              110,
+              116,
+              97,
+              105,
+              110,
+              32,
+              49,
+              32,
+              116,
+              111,
+              32,
+              51,
+              50,
+              32,
+              99,
+              104,
+              97,
+              114,
+              97,
+              99,
+              116,
+              101,
+              114,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 2,
+          "responseSize": 88,
+          "downloadedBytes": 88
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "65f49142-7a57-4bf8-99bc-c128dcb65ae9",
+          "name": "Phone too long",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c9643094-7de8-4ec9-bb68-356e0861a945",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "147",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":4,\"guest_phone_number\":\"111111111111111111111111111111111\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "0f835a67-f30b-439e-8778-28186e9ce3df",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "88"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              103,
+              117,
+              101,
+              115,
+              116,
+              95,
+              112,
+              104,
+              111,
+              110,
+              101,
+              95,
+              110,
+              117,
+              109,
+              98,
+              101,
+              114,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              99,
+              111,
+              110,
+              116,
+              97,
+              105,
+              110,
+              32,
+              49,
+              32,
+              116,
+              111,
+              32,
+              51,
+              50,
+              32,
+              99,
+              104,
+              97,
+              114,
+              97,
+              99,
+              116,
+              101,
+              114,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 88,
+          "downloadedBytes": 88
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "104e0835-e87a-4814-a1f7-d1e36269a39e",
+          "name": "Invalid reservation dates",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "03f57ff8-2493-448b-8a46-623cc787ab7a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "126",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-10\",\"guest_count\":4,\"guest_phone_number\":\"+15555550123\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "202e7660-f4df-4ec4-b77a-34527fc8c928",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "70"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              111,
+              117,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              97,
+              102,
+              116,
+              101,
+              114,
+              32,
+              99,
+              104,
+              101,
+              99,
+              107,
+              95,
+              105,
+              110,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 70,
+          "downloadedBytes": 70
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "2487cbca-05c9-472d-9a23-a13a93b4890c",
+          "name": "Zero reservation guests",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3a687aa2-3e75-447c-a063-e1925bf6063b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "126",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"house_type\":\"standard\",\"check_in\":\"2099-12-10\",\"check_out\":\"2099-12-13\",\"guest_count\":0,\"guest_phone_number\":\"+15555550123\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "ed3ee8b3-203a-4716-8f72-0f159f058754",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:48 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "66"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              103,
+              117,
+              101,
+              115,
+              116,
+              95,
+              99,
+              111,
+              117,
+              110,
+              116,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              112,
+              111,
+              115,
+              105,
+              116,
+              105,
+              118,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 2,
+          "responseSize": 66,
+          "downloadedBytes": 66
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "acca0eeb-be78-45be-92be-037676faba56",
+          "name": "Missing reservation fields",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "reservations"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d950d500-01a1-4584-8313-6e49f4657337",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "2",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "200a6aef-5f34-4623-873a-0ce05db27a4e",
+          "_details": {
+            "name": "Bad Request",
+            "detail": "The request cannot be fulfilled due to bad syntax.",
+            "code": 400,
+            "standardName": "Bad Request"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:48 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "72"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              105,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              114,
+              101,
+              115,
+              101,
+              114,
+              118,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              100,
+              97,
+              116,
+              97,
+              58,
+              32,
+              104,
+              111,
+              117,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              32,
+              111,
+              114,
+              32,
+              98,
+              105,
+              103,
+              34,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 72,
+          "downloadedBytes": 72
+        },
+        "tests": [
+          {
+            "name": "HTTP 400",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Error message",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "iterationCount": 0,
+        "requestExecuted": {
+          "id": "d934bc4d-ee17-4eb3-9e2a-4f2ed310d557",
+          "name": "Availability unchanged after rejected reservations",
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "availability"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "check_in",
+                "value": "2099-12-10"
+              },
+              {
+                "key": "check_out",
+                "value": "2099-12-13"
+              },
+              {
+                "key": "guests",
+                "value": "4"
+              }
+            ],
+            "variable": []
+          },
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.57.0",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "bf98eeca-818f-41ad-b217-9fa3fea58828",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "2353c932-b0c7-4778-9ff7-ed94676fd0d0",
+          "_details": {
+            "name": "OK",
+            "detail": "Standard response for successful HTTP requests. The actual response will depend on the request method used. In a GET request, the response will contain an entity corresponding to the requested resource. In a POST request the response will contain an entity describing or containing the result of the action.",
+            "code": 200,
+            "standardName": "OK"
+          },
+          "status": "OK",
+          "code": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 08:00:48 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "22"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              98,
+              105,
+              103,
+              34,
+              58,
+              49,
+              44,
+              34,
+              115,
+              116,
+              97,
+              110,
+              100,
+              97,
+              114,
+              100,
+              34,
+              58,
+              52,
+              125
+            ]
+          },
+          "cookies": [],
+          "responseTime": 3,
+          "responseSize": 22,
+          "downloadedBytes": 22
+        },
+        "tests": [
+          {
+            "name": "HTTP 200",
+            "status": "passed"
+          },
+          {
+            "name": "JSON content type",
+            "status": "passed"
+          },
+          {
+            "name": "Rejected requests preserve availability",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "runError": null
+  }
+}

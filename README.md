@@ -1,0 +1,148 @@
+# Bookin
+
+Go API for a property with four small houses (`standard`, capacity 4 each) and
+one big house (`big`, capacity 8). Each reservation is assigned to an individual
+house. Guests choose a type; the server chooses a house that is free for their
+entire stay.
+
+## Setup
+
+1. Provide PostgreSQL and create a database for the application.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL` to your own connection
+   string. `.env` is ignored by Git.
+3. Keep `PROPERTY_TIMEZONE=Asia/Barnaul` for this property. The application embeds
+   timezone data, so it also works on hosts without an installed timezone database.
+4. For an empty house inventory, run `go run ./cmd/seed` once. It creates four
+   `standard` houses with capacity 4 and one `big` house with capacity 8.
+   If any houses already exist, the command refuses to change them; inspect and
+   configure existing inventory instead of running the seed again.
+5. Run `go run ./cmd/api` from the repository root. The default address is `:8080`.
+
+Both commands load `.env` without overriding existing environment variables.
+They apply GORM model migrations and the embedded SQL in `migrations/`.
+The database must support the `btree_gist` extension; the migration installs it
+if absent. If the application role lacks permission, have the database owner run
+`CREATE EXTENSION IF NOT EXISTS btree_gist;` first.
+
+For existing databases, the expected tables are `houses` and `reservations`.
+The overlap migration fails if existing confirmed/pending reservations overlap
+for a house. Resolve those records before restarting; migration never cancels or
+deletes reservations. Startup errors are reported rather than running without
+the constraint. Schema migration is transactional and repeatable.
+
+## Booking rules
+
+- Input dates use `YYYY-MM-DD` and represent calendar dates at the property.
+  Check-in must be today or later in `PROPERTY_TIMEZONE`; check-out must be later
+  than check-in. Audit timestamps in reservation responses use UTC.
+- Stays include check-in and exclude check-out (`[check_in, check_out)`). A house
+  can have a departure and an arrival on the same date.
+- The guest count must be positive and fit the selected house's actual capacity.
+  A request for `standard` does not automatically upgrade to `big`.
+- New reservations are `confirmed`. Existing `pending` reservations also block
+  dates. `cancelled` reservations do not block dates and remain in the database.
+  Pending expiration, confirmation and guest cancellation endpoints are not part
+  of this initial flow.
+- Availability counts houses that are free for the whole stay, not the number
+  of free houses on each individual night. It is a snapshot, not a hold.
+- Creation locks each candidate house in a PostgreSQL transaction, then checks
+  overlaps and inserts. A partial exclusion constraint also rejects overlapping
+  confirmed/pending reservations for the same house, including direct database
+  writes. On a conflict, allocation tries the next suitable house.
+- House selection and reservation status are server-controlled. Client-supplied
+  `house_id` or `status` fields do not affect creation.
+
+## API
+
+### Check availability
+
+```http
+GET /api/v1/availability?check_in=2099-12-10&check_out=2099-12-13&guests=4
+```
+
+Example response for an empty reservation calendar:
+
+```json
+{"standard":4,"big":1}
+```
+
+All three query parameters are required. With 5 through 8 guests, only `big`
+houses qualify; with more than 8 guests, this inventory returns zero for both
+types. Invalid dates or guest counts return `400`.
+
+### Create a reservation
+
+```http
+POST /api/v1/reservations
+Content-Type: application/json
+
+{
+  "house_type": "standard",
+  "check_in": "2099-12-10",
+  "check_out": "2099-12-13",
+  "guest_count": 4,
+  "guest_phone_number": "+15555550123"
+}
+```
+
+Example `201 Created` response (IDs and timestamps vary):
+
+```json
+{
+  "id": 1,
+  "house_id": 1,
+  "check_in": "2099-12-10",
+  "check_out": "2099-12-13",
+  "guest_count": 4,
+  "guest_phone_number": "+15555550123",
+  "status": "confirmed",
+  "created_at": "2099-12-01T10:00:00Z",
+  "updated_at": "2099-12-01T10:00:00Z"
+}
+```
+
+`guest_phone_number` is required, trimmed, and limited to 32 characters. This
+does not verify ownership of the phone number.
+
+Errors use `{"error":"..."}` with these statuses:
+
+| Status | Meaning |
+| --- | --- |
+| `400` | Invalid type, dates, guest count, phone, or JSON |
+| `409` | No house of that type fits the guest count and is free for the stay |
+| `500` | Unexpected storage error; database details are not exposed |
+
+### Houses and access
+
+Existing `GET /houses`, `POST /houses` and `DELETE /houses/:id` routes remain
+available, with equivalent routes under `/api/v1/houses`. House creation accepts
+`{"type":"standard","capacity":4}` or `{"type":"big","capacity":8}`.
+
+Authentication has not been implemented. House management routes require an
+admin access layer before public deployment. This change adds no public
+reservation listing, lookup, or cancellation route that could expose another
+guest's information. SQL logs use parameterized queries to avoid logging guest
+phone numbers.
+
+## Verification
+
+```powershell
+go build ./...
+go test ./...
+go vet ./...
+```
+
+Service and HTTP tests run without PostgreSQL. Integration tests skip unless
+`TEST_DATABASE_URL` points to a dedicated test database:
+
+```powershell
+$env:TEST_DATABASE_URL = 'postgres://TEST_USER:TEST_PASSWORD@localhost:5432/bookin_test?sslmode=disable'
+go test ./internal/postgres -count=1 -v
+```
+
+Use a role that can create schemas and install `btree_gist` (or install the
+extension first). Each integration test creates and removes its own schema.
+Coverage includes inventory setup, capacities, overlap shapes, adjacent stays,
+cancelled/pending statuses, fragmented availability, simultaneous allocation
+across four small houses and one big house, and simultaneous direct inserts
+against the exclusion constraint.
