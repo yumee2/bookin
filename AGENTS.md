@@ -40,3 +40,6 @@ There is no existing commit convention. Use concise, imperative messages such as
 ## Security & Domain Rules
 
 Never commit credentials or guest personal data. Distinguish cabin types from bookable cabin instances. Define booking statuses, timezone handling, and check-in/check-out boundaries before implementing availability rules.
+
+### Admin Logic
+Admin can confirm the reservation, cancel it, or close it or open it. Also admin can create a reservation and confirm it instantlly. As well as work with houses (create, update, remove them).

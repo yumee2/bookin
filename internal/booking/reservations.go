@@ -2,16 +2,10 @@ package booking
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"strings"
 	"time"
 	"unicode/utf8"
-)
-
-var (
-	InvalidReservationData = errors.New("invalid reservation data")
-	NoHouseAvailable       = errors.New("no house is available for the requested type, dates and guest count")
 )
 
 // Stay uses date-only values. Check-in is inclusive; check-out is exclusive.

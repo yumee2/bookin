@@ -15,14 +15,24 @@ import (
 type Config struct {
 	HTTPAddr         string
 	DatabaseURL      string
+	AdminLogin       string
+	AdminPassword    string
 	PropertyLocation *time.Location
 }
 
 // Load reads environment variables. It does not load .env files.
 func Load() (Config, error) {
 	cfg := Config{
-		HTTPAddr:    os.Getenv("HTTP_ADDR"),
-		DatabaseURL: os.Getenv("DATABASE_URL"),
+		HTTPAddr:      os.Getenv("HTTP_ADDR"),
+		DatabaseURL:   os.Getenv("DATABASE_URL"),
+		AdminLogin:    strings.TrimSpace(os.Getenv("ADMIN_LOGIN")),
+		AdminPassword: os.Getenv("ADMIN_PASSWORD"),
+	}
+	if cfg.AdminLogin == "" {
+		return Config{}, fmt.Errorf("ADMIN_LOGIN is required")
+	}
+	if strings.TrimSpace(cfg.AdminPassword) == "" {
+		return Config{}, fmt.Errorf("ADMIN_PASSWORD is required")
 	}
 	if cfg.HTTPAddr == "" {
 		cfg.HTTPAddr = ":8080"
