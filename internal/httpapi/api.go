@@ -11,17 +11,22 @@ type Service interface {
 }
 
 // NewRouter registers the booking API and the original house routes.
-func NewRouter(service Service) *gin.Engine {
+func NewRouter(service Service, adminSessions AdminSessionService) *gin.Engine {
 	r := gin.Default()
 	handler := NewHouseHandler(service)
 	r.GET("/houses", handler.GetHouses)
-	r.POST("/houses", handler.AddHouse)
-	r.DELETE("/houses/:id", handler.RemoveHouse)
+	legacyAdmin := r.Group("")
+	legacyAdmin.Use(AdminMiddleware(adminSessions))
+	legacyAdmin.POST("/houses", handler.AddHouse)
+	legacyAdmin.DELETE("/houses/:id", handler.RemoveHouse)
 
 	v1 := r.Group("/api/v1")
+	v1.POST("/admin/session", NewAdminSessionHandler(adminSessions).Create)
 	v1.GET("/houses", handler.GetHouses)
-	v1.POST("/houses", handler.AddHouse)
-	v1.DELETE("/houses/:id", handler.RemoveHouse)
+	adminV1 := v1.Group("")
+	adminV1.Use(AdminMiddleware(adminSessions))
+	adminV1.POST("/houses", handler.AddHouse)
+	adminV1.DELETE("/houses/:id", handler.RemoveHouse)
 	reservations := NewReservationHandler(service)
 	v1.GET("/availability", reservations.GetAvailability)
 	v1.POST("/reservations", reservations.CreateReservation)

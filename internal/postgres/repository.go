@@ -47,7 +47,7 @@ func migrate(db *gorm.DB) error {
 		if err := tx.Exec("SELECT pg_advisory_xact_lock(hashtext(current_schema()), hashtext('bookin:migrations'))").Error; err != nil {
 			return err
 		}
-		if err := tx.AutoMigrate(&HouseModel{}, &ReservationModel{}); err != nil {
+		if err := tx.AutoMigrate(&HouseModel{}, &ReservationModel{}, &AdminSessionModel{}); err != nil {
 			return err
 		}
 		return tx.Exec(migrations.ReservationOverlap).Error

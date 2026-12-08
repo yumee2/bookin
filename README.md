@@ -114,15 +114,27 @@ Errors use `{"error":"..."}` with these statuses:
 
 ### Houses and access
 
-Existing `GET /houses`, `POST /houses` and `DELETE /houses/:id` routes remain
-available, with equivalent routes under `/api/v1/houses`. House creation accepts
+House reads are public. House creation and deletion require an admin session on
+both the original routes (`POST /houses`, `DELETE /houses/:id`) and their
+`/api/v1/houses` equivalents. House creation accepts
 `{"type":"standard","capacity":4}` or `{"type":"big","capacity":8}`.
 
-Authentication has not been implemented. House management routes require an
-admin access layer before public deployment. This change adds no public
-reservation listing, lookup, or cancellation route that could expose another
-guest's information. SQL logs use parameterized queries to avoid logging guest
-phone numbers.
+Create an admin session with the configured `ADMIN_LOGIN` and `ADMIN_PASSWORD`:
+
+```http
+POST /api/v1/admin/session
+Content-Type: application/json
+
+{"login":"admin","password":"your-admin-password"}
+```
+
+Successful login returns `204 No Content` and sets the `admin_session` HttpOnly,
+SameSite=Strict cookie for seven days. The cookie is marked Secure when the API
+receives the request over TLS. Missing, invalid, expired, or revoked sessions
+receive `401`. Availability and public reservation creation remain unauthenticated.
+There are no public reservation listing, lookup, or cancellation routes that
+could expose another guest's information. SQL logs use parameterized queries to
+avoid logging guest phone numbers.
 
 ## Verification
 

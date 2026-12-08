@@ -9,3 +9,4 @@ var InvalidReservationData = errors.New("invalid reservation data")
 var NoHouseAvailable = errors.New("no house is available for the requested type, dates and guest count")
 
 var SessionNotFound = errors.New("session not found")
+var InvalidAdminCredentials = errors.New("invalid admin credentials")

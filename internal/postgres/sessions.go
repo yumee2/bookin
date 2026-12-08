@@ -11,9 +11,9 @@ import (
 
 func (r *Repository) StoreSession(ctx context.Context, session booking.Session) error {
 	adminSessionModel := AdminSessionModel{
-		token_hash: session.TokenHash,
-		expires_at: session.ExpiresAt,
-		revoked_at: session.RevokedAt,
+		TokenHash: session.TokenHash,
+		ExpiresAt: session.ExpiresAt,
+		RevokedAt: session.RevokedAt,
 	}
 
 	if err := r.db.WithContext(ctx).Create(&adminSessionModel).Error; err != nil {

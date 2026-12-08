@@ -6,9 +6,9 @@ import (
 )
 
 type AdminSessionModel struct {
-	token_hash string `gorm:"primaryKey"`
-	expires_at time.Time
-	revoked_at time.Time
+	TokenHash string     `gorm:"primaryKey;column:token_hash"`
+	ExpiresAt time.Time  `gorm:"not null;column:expires_at"`
+	RevokedAt *time.Time `gorm:"column:revoked_at"`
 }
 
 func (AdminSessionModel) TableName() string {
@@ -17,8 +17,8 @@ func (AdminSessionModel) TableName() string {
 
 func toSession(model AdminSessionModel) *booking.Session {
 	return &booking.Session{
-		TokenHash: model.token_hash,
-		ExpiresAt: model.expires_at,
-		RevokedAt: model.revoked_at,
+		TokenHash: model.TokenHash,
+		ExpiresAt: model.ExpiresAt,
+		RevokedAt: model.RevokedAt,
 	}
 }

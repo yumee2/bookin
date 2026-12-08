@@ -28,7 +28,8 @@ func main() {
 	}
 
 	service := booking.NewBookingService(repo, cfg.PropertyLocation)
-	router := httpapi.NewRouter(service)
+	adminSessions := booking.NewAdminSessionService(repo, cfg.AdminLogin, cfg.AdminPassword)
+	router := httpapi.NewRouter(service, adminSessions)
 
 	if err := router.Run(cfg.HTTPAddr); err != nil {
 		log.Fatal(err)
