@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"time"
 	"yumee/booking/internal/booking"
 	"yumee/booking/migrations"
 
@@ -130,23 +129,4 @@ func (r *Repository) SetHouseOpen(ctx context.Context, houseID int, open bool) e
 		}
 		return tx.Model(&house).Update("open", open).Error
 	})
-}
-
-func (r *Repository) GetReservations(ctx context.Context, from time.Time) ([]booking.Reservation, error) {
-	var reservationsModel []ReservationModel
-
-	if err := r.db.WithContext(ctx).
-		Where("check_in >= ?", from.Format("2006-01-02")).
-		Order("check_in asc").
-		Find(&reservationsModel).Error; err != nil {
-		return nil, fmt.Errorf("get reservations: %w", err)
-	}
-
-	reservations := make([]booking.Reservation, len(reservationsModel))
-
-	for i, reservation := range reservationsModel {
-		reservations[i] = toReservation(reservation)
-	}
-
-	return reservations, nil
 }

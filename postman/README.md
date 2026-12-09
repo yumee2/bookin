@@ -43,7 +43,7 @@ overrides):
 postman collection run postman/bookin.smoke.postman_collection.json -i 'Booking lifecycle - creates reservations' --reporters 'cli,json' --reporter-json-export postman/booking-results.json --timeout-request 10000 --no-report-events
 ```
 
-The API has no cancellation endpoint, so these reservations remain in the database.
+There is no public cancellation endpoint, so these reservations remain in the database.
 Before rerunning, choose a fresh window by changing all three dates, or reset your
 dedicated test database. Created records are saved in the collection variables
 `standardTestReservation`, `bigTestReservation`, and `adjacentTestReservation`.
@@ -61,12 +61,12 @@ collection contains blank defaults only, and Postman does not load the project's
 `.env` file. Clear Postman's cookie jar for the API host before running so the
 unauthenticated requests start without a session.
 
-The eight requests check unauthenticated create/delete requests on both route
+The 13 requests check unauthenticated create/delete requests on both route
 prefixes, reject incorrect credentials, verify that valid credentials set the
-HttpOnly session cookie, then create a house through `/api/v1/houses` and delete
-it through `/houses/:id`. The folder creates and removes one standard house but
-leaves a seven-day session record in the database, so use a dedicated test
-database.
+HttpOnly session cookie, list reservations, close and reopen a house, create and
+cancel an admin reservation, and delete the test house. The folder creates and
+removes one standard house, leaves a cancelled reservation and a seven-day
+session record in the database, so use a dedicated test database.
 
 For Postman CLI, pass a local environment file that contains the credentials:
 

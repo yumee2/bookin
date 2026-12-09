@@ -32,10 +32,74 @@ type ReservationParams struct {
 	GuestPhoneNumber string
 }
 
+// ReservationListParams contains raw admin query filters that still need validation.
+type ReservationListParams struct {
+	Status  string
+	HouseID int
+	From    string
+	To      string
+	Limit   int
+	Offset  int
+}
+
+// ReservationFilters contains validated filters for a reservation listing.
+type ReservationFilters struct {
+	Status  ReservationStatus
+	HouseID int
+	From    *time.Time
+	To      *time.Time
+	Limit   int
+	Offset  int
+}
+
+type ReservationList struct {
+	Reservations []Reservation `json:"reservations"`
+	Total        int64         `json:"total"`
+	Limit        int           `json:"limit"`
+	Offset       int           `json:"offset"`
+}
+
 type ReservationRepository interface {
 	GetAvailability(ctx context.Context, stay Stay) (Availability, error)
 	CreateReservation(ctx context.Context, params ReservationParams) (*Reservation, error)
 	CancelReservation(ctx context.Context, reservationID int) (*Reservation, error)
+	ListReservations(ctx context.Context, filters ReservationFilters) (*ReservationList, error)
+}
+
+func (b *BookingService) ListReservations(ctx context.Context, params ReservationListParams) (*ReservationList, error) {
+	filters := ReservationFilters{Limit: params.Limit, Offset: params.Offset}
+	if filters.Limit < 1 || filters.Limit > 100 || filters.Offset < 0 || params.HouseID < 0 {
+		return nil, InvalidReservationQuery
+	}
+	if params.HouseID > 0 {
+		filters.HouseID = params.HouseID
+	}
+	if params.Status != "" {
+		filters.Status = ReservationStatus(strings.TrimSpace(params.Status))
+		switch filters.Status {
+		case Confirmed, Cancelled, Pending:
+		default:
+			return nil, fmt.Errorf("%w: status must be confirmed, cancelled, or pending", InvalidReservationQuery)
+		}
+	}
+	if params.From != "" {
+		from, err := time.Parse(time.DateOnly, params.From)
+		if err != nil {
+			return nil, fmt.Errorf("%w: from must be YYYY-MM-DD", InvalidReservationQuery)
+		}
+		filters.From = &from
+	}
+	if params.To != "" {
+		to, err := time.Parse(time.DateOnly, params.To)
+		if err != nil {
+			return nil, fmt.Errorf("%w: to must be YYYY-MM-DD", InvalidReservationQuery)
+		}
+		filters.To = &to
+	}
+	if filters.From != nil && filters.To != nil && !filters.To.After(*filters.From) {
+		return nil, fmt.Errorf("%w: to must be after from", InvalidReservationQuery)
+	}
+	return b.reservationRepo.ListReservations(ctx, filters)
 }
 
 func (b *BookingService) CancelReservation(ctx context.Context, reservationID int) (*Reservation, error) {

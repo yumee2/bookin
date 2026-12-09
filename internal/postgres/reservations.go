@@ -111,6 +111,39 @@ func (r *Repository) CancelReservation(ctx context.Context, reservationID int) (
 	return &reservation, nil
 }
 
+func (r *Repository) ListReservations(ctx context.Context, filters booking.ReservationFilters) (*booking.ReservationList, error) {
+	query := r.db.WithContext(ctx).Model(&ReservationModel{})
+	if filters.Status != "" {
+		query = query.Where("status = ?", filters.Status)
+	}
+	if filters.HouseID > 0 {
+		query = query.Where("house_id = ?", filters.HouseID)
+	}
+	if filters.From != nil {
+		query = query.Where("check_out > ?", filters.From.Format(time.DateOnly))
+	}
+	if filters.To != nil {
+		query = query.Where("check_in < ?", filters.To.Format(time.DateOnly))
+	}
+
+	var total int64
+	if err := query.Count(&total).Error; err != nil {
+		return nil, fmt.Errorf("count reservations: %w", err)
+	}
+	var models []ReservationModel
+	if err := query.Order("check_in ASC").Order("id ASC").
+		Limit(filters.Limit).Offset(filters.Offset).Find(&models).Error; err != nil {
+		return nil, fmt.Errorf("list reservations: %w", err)
+	}
+	reservations := make([]booking.Reservation, len(models))
+	for i := range models {
+		reservations[i] = toReservation(models[i])
+	}
+	return &booking.ReservationList{
+		Reservations: reservations, Total: total, Limit: filters.Limit, Offset: filters.Offset,
+	}, nil
+}
+
 func isOverlapConflict(err error) bool {
 	var pgErr *pgconn.PgError
 	return errors.As(err, &pgErr) && pgErr.Code == "23P01" && pgErr.ConstraintName == "reservations_no_overlap"

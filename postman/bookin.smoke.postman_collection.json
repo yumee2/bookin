@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Bookin - API checks",
-    "description": "Smoke and validation checks plus booking lifecycle and admin authorization folders. Use a dedicated test database. Booking lifecycle creates three confirmed test reservations. Admin authorization creates and deletes one test house and creates a seven-day admin session. Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment before running the admin folder.",
+    "description": "Smoke and validation checks plus booking lifecycle and admin authorization folders. Use a dedicated test database. Booking lifecycle creates three confirmed test reservations. Admin authorization creates and deletes one test house and creates a seven-day admin session. Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment before running the admin folder. Admin authorization includes a filtered admin reservation listing.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -1254,7 +1254,15 @@
           ]
         },
         {
-          "name": "07 - Create house with session",
+          "name": "07 - List reservations with session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/reservations?status=confirmed&from=2099-12-10&to=2099-12-30&limit=50&offset=0"
+          }
+        },
+        {
+          "name": "08 - Create house with session",
           "request": {
             "method": "POST",
             "header": [
@@ -1288,7 +1296,7 @@
           ]
         },
         {
-          "name": "08 - Close house with session",
+          "name": "09 - Close house with session",
           "request": {
             "method": "POST",
             "header": [],
@@ -1308,7 +1316,7 @@
           ]
         },
         {
-          "name": "09 - Reopen house with session",
+          "name": "10 - Reopen house with session",
           "request": {
             "method": "POST",
             "header": [],
@@ -1328,7 +1336,7 @@
           ]
         },
         {
-          "name": "10 - Create admin reservation and confirm immediately",
+          "name": "11 - Create admin reservation and confirm immediately",
           "request": {
             "method": "POST",
             "header": [
@@ -1362,7 +1370,7 @@
           ]
         },
         {
-          "name": "11 - Cancel admin reservation",
+          "name": "12 - Cancel admin reservation",
           "request": {
             "method": "POST",
             "header": [],
@@ -1382,7 +1390,7 @@
           ]
         },
         {
-          "name": "12 - Delete house through legacy route",
+          "name": "13 - Delete house through legacy route",
           "request": {
             "method": "DELETE",
             "header": [],

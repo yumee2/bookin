@@ -34,6 +34,7 @@ func NewRouter(service Service, adminSessions AdminSessionService) *gin.Engine {
 	reservations := NewReservationHandler(service)
 	adminV1.POST("/admin/reservations", reservations.CreateAdminReservation)
 	adminV1.POST("/admin/reservations/:id/cancel", reservations.CancelReservation)
+	adminV1.GET("/admin/reservations", reservations.ListReservations)
 	v1.GET("/availability", reservations.GetAvailability)
 	v1.POST("/reservations", reservations.CreateReservation)
 

@@ -128,6 +128,16 @@ creates it as `confirmed`. `POST /api/v1/admin/reservations/:id/cancel` cancels
 a pending or confirmed reservation. Other state transitions return `409 Conflict`;
 missing reservations return `404 Not Found`.
 
+`GET /api/v1/admin/reservations` lists reservations, including guest phone
+numbers, and requires an admin session. Optional filters are `status` (`confirmed`,
+`pending`, or `cancelled`), `house_id`, `from`, and `to`. The date filters select
+reservations whose stay overlaps `[from, to)`; either date may be omitted. Results
+are ordered by check-in date and then ID. `limit` defaults to 50 and may be from
+1 to 100; `offset` defaults to 0.
+
+The response contains `reservations`, `total`, `limit`, and `offset`. Each
+reservation has the same fields as a reservation creation response.
+
 Admin house routes include `POST /api/v1/houses`, `DELETE /api/v1/houses/:id`,
 `POST /api/v1/houses/:id/close`, and `POST /api/v1/houses/:id/open`. House
 deletion is restricted by reservation history so historical reservations remain
