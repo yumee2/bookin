@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Bookin - API checks",
-    "description": "Smoke and validation checks plus a booking lifecycle folder. Running the booking folder or whole collection creates THREE confirmed test reservations. Use a dedicated test database with four standard houses (capacity 4), one big house (capacity 8), and a free test date window. There is no cancellation endpoint. Change all three booking date variables to a fresh window before repeating; preflight stops the runner if the inventory or availability does not match. Run folders in their saved order.",
+    "description": "Smoke and validation checks plus booking lifecycle and admin authorization folders. Use a dedicated test database. Booking lifecycle creates three confirmed test reservations. Admin authorization creates and deletes one test house and creates a seven-day admin session. Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment before running the admin folder.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -20,6 +20,18 @@
     {
       "key": "adjacentCheckOut",
       "value": "2099-12-26"
+    },
+    {
+      "key": "ADMIN_LOGIN",
+      "value": ""
+    },
+    {
+      "key": "ADMIN_PASSWORD",
+      "value": ""
+    },
+    {
+      "key": "adminTestHouseId",
+      "value": ""
     }
   ],
   "item": [
@@ -1022,6 +1034,270 @@
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Expected free houses\", () => pm.expect(pm.response.json()).to.deep.equal({standard:3,big:0}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin authorization",
+      "description": "Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment. Clear the cookie jar before running so unauthenticated checks start without a session. Creates and deletes one test house; a seven-day session record remains.",
+      "item": [
+        {
+          "name": "01 - Reject unauthenticated v1 house create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/houses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"standard\",\n  \"capacity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated v1 house creation returns 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Error response is generic\", () => pm.expect(pm.response.json().error).to.equal(\"admin authentication required\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Reject unauthenticated v1 house delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/houses/2147483647"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated v1 house deletion returns 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Error response is generic\", () => pm.expect(pm.response.json().error).to.equal(\"admin authentication required\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Reject unauthenticated legacy house create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/houses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"standard\",\n  \"capacity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated legacy house creation returns 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Error response is generic\", () => pm.expect(pm.response.json().error).to.equal(\"admin authentication required\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Reject unauthenticated legacy house delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/houses/2147483647"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated legacy house deletion returns 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Error response is generic\", () => pm.expect(pm.response.json().error).to.equal(\"admin authentication required\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Reject invalid admin credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/session",
+            "body": {
+              "mode": "raw",
+              "raw": "{{adminLoginRequestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const login = pm.variables.get(\"ADMIN_LOGIN\");",
+                  "const password = pm.variables.get(\"ADMIN_PASSWORD\");",
+                  "if (!login || !password) throw new Error(\"Set ADMIN_LOGIN and ADMIN_PASSWORD in the active Postman environment\");",
+                  "pm.variables.set(\"adminLoginRequestBody\", JSON.stringify({login, password: password + \"-invalid\"}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid admin credentials return 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Credential failure is generic\", () => pm.expect(pm.response.json().error).to.equal(\"invalid credentials\"));",
+                  "pm.test(\"Failed login does not set a session cookie\", () => pm.expect(pm.response.headers.get(\"Set-Cookie\") || \"\").not.to.include(\"admin_session=\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Log in as admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/session",
+            "body": {
+              "mode": "raw",
+              "raw": "{{adminLoginRequestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const login = pm.variables.get(\"ADMIN_LOGIN\");",
+                  "const password = pm.variables.get(\"ADMIN_PASSWORD\");",
+                  "if (!login || !password) throw new Error(\"Set ADMIN_LOGIN and ADMIN_PASSWORD in the active Postman environment\");",
+                  "pm.variables.set(\"adminLoginRequestBody\", JSON.stringify({login, password}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid admin credentials return 204\", () => pm.response.to.have.status(204));",
+                  "const setCookie = pm.response.headers.get(\"Set-Cookie\") || \"\";",
+                  "pm.test(\"Login sets the HttpOnly admin session cookie\", () => { pm.expect(setCookie).to.include(\"admin_session=\"); pm.expect(setCookie.toLowerCase()).to.include(\"httponly\"); pm.expect(setCookie.toLowerCase()).to.include(\"samesite=strict\"); });",
+                  "pm.test(\"Login response is not cacheable\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.include(\"no-store\"));",
+                  "if (pm.response.code !== 204) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Create house with session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/houses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"standard\",\n  \"capacity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Authenticated v1 house creation returns 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { const house = pm.response.json(); pm.test(\"Created house matches the request\", () => { pm.expect(house.id).to.be.a(\"number\").above(0); pm.expect(house.type).to.equal(\"standard\"); pm.expect(house.capacity).to.equal(1); }); pm.collectionVariables.set(\"adminTestHouseId\", String(house.id)); } else { pm.execution.setNextRequest(null); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 - Delete house through legacy route",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/houses/{{adminTestHouseId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Authenticated legacy house deletion returns 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"House is reported deleted\", () => pm.expect(pm.response.json().status).to.equal(\"deleted\"));"
                 ]
               }
             }

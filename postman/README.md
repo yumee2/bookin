@@ -53,7 +53,27 @@ the entire collection also runs this folder and creates reservations.
 Cancellation and concurrent booking attempts are not covered. The smoke folder
 continues to use December 10–13, 2099 and does not create valid reservations.
 
+## Admin authorization
+
+Re-import the collection and run the **Admin authorization** folder in order.
+Set `ADMIN_LOGIN` and `ADMIN_PASSWORD` in a local Postman environment; the
+collection contains blank defaults only, and Postman does not load the project's
+`.env` file. Clear Postman's cookie jar for the API host before running so the
+unauthenticated requests start without a session.
+
+The eight requests check unauthenticated create/delete requests on both route
+prefixes, reject incorrect credentials, verify that valid credentials set the
+HttpOnly session cookie, then create a house through `/api/v1/houses` and delete
+it through `/houses/:id`. The folder creates and removes one standard house but
+leaves a seven-day session record in the database, so use a dedicated test
+database.
+
+For Postman CLI, pass a local environment file that contains the credentials:
+
+```powershell
+postman collection run postman/bookin.smoke.postman_collection.json -i 'Admin authorization' -e 'PATH_TO_PRIVATE_POSTMAN_ENVIRONMENT' --timeout-request 10000 --no-report-events
+```
+
 The original smoke run with Postman CLI 1.96.0 passed 26 requests and 79 assertions,
-with exit code 0. `smoke-results.json` contains that run's report. The new booking
-folder has been checked for JSON and script syntax but has not been run against
-the live API.
+with exit code 0. `smoke-results.json` contains that run's report. The booking
+lifecycle and admin authorization folders have not been run against the live API.
