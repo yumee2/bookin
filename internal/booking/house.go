@@ -13,6 +13,7 @@ type House struct {
 	ID       int       `json:"id"`
 	Type     HouseType `json:"type"`
 	Capacity int       `json:"capacity"`
+	Open     bool      `json:"open"`
 }
 
 func ParseHouseType(value string) (HouseType, error) {

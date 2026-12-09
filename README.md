@@ -114,10 +114,24 @@ Errors use `{"error":"..."}` with these statuses:
 
 ### Houses and access
 
-House reads are public. House creation and deletion require an admin session on
-both the original routes (`POST /houses`, `DELETE /houses/:id`) and their
-`/api/v1/houses` equivalents. House creation accepts
+House reads are public. House creation, deletion, and open/close actions require
+an admin session on both the original routes and their `/api/v1` equivalents.
+House creation accepts
 `{"type":"standard","capacity":4}` or `{"type":"big","capacity":8}`.
+New houses are open by default. Closed houses do not appear in availability and
+cannot receive reservations. A house with pending or confirmed reservations
+cannot be closed; a house with any reservation history cannot be deleted.
+
+Admin reservation routes are under `/api/v1/admin/reservations`. Creating one
+uses the regular reservation payload and allocation rules, and immediately
+creates it as `confirmed`. `POST /api/v1/admin/reservations/:id/cancel` cancels
+a pending or confirmed reservation. Other state transitions return `409 Conflict`;
+missing reservations return `404 Not Found`.
+
+Admin house routes include `POST /api/v1/houses`, `DELETE /api/v1/houses/:id`,
+`POST /api/v1/houses/:id/close`, and `POST /api/v1/houses/:id/open`. House
+deletion is restricted by reservation history so historical reservations remain
+attached to their original house.
 
 Create an admin session with the configured `ADMIN_LOGIN` and `ADMIN_PASSWORD`:
 

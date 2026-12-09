@@ -29,7 +29,7 @@ func (r *Repository) GetAvailability(ctx context.Context, stay booking.Stay) (bo
 	}
 	err := db.Model(&HouseModel{}).
 		Select("type, COUNT(*) AS count").
-		Where("capacity >= ?", stay.GuestCount).
+		Where("capacity >= ? AND open = TRUE", stay.GuestCount).
 		Where("NOT EXISTS (?)", conflicts).
 		Group("type").Scan(&counts).Error
 	if err != nil {
@@ -45,7 +45,7 @@ func (r *Repository) GetAvailability(ctx context.Context, stay booking.Stay) (bo
 func (r *Repository) CreateReservation(ctx context.Context, params booking.ReservationParams) (*booking.Reservation, error) {
 	var candidates []HouseModel
 	if err := r.db.WithContext(ctx).
-		Where("type = ? AND capacity >= ?", params.HouseType, params.GuestCount).
+		Where("type = ? AND capacity >= ? AND open = TRUE", params.HouseType, params.GuestCount).
 		Order("id ASC").Find(&candidates).Error; err != nil {
 		return nil, fmt.Errorf("find candidate houses: %w", err)
 	}
@@ -88,6 +88,27 @@ func (r *Repository) CreateReservation(ctx context.Context, params booking.Reser
 		return &reservation, nil
 	}
 	return nil, booking.NoHouseAvailable
+}
+
+func (r *Repository) CancelReservation(ctx context.Context, reservationID int) (*booking.Reservation, error) {
+	var model ReservationModel
+	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&model, reservationID).Error; errors.Is(err, gorm.ErrRecordNotFound) {
+			return booking.ReservationDoesNotExist
+		} else if err != nil {
+			return err
+		}
+		if model.Status != string(booking.Pending) && model.Status != string(booking.Confirmed) {
+			return booking.InvalidReservationTransition
+		}
+		return tx.Model(&model).Update("status", string(booking.Cancelled)).Error
+	})
+	if err != nil {
+		return nil, err
+	}
+	model.Status = string(booking.Cancelled)
+	reservation := toReservation(model)
+	return &reservation, nil
 }
 
 func isOverlapConflict(err error) bool {

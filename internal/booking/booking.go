@@ -11,6 +11,7 @@ type HouseRepository interface {
 	GetHouses(ctx context.Context) ([]House, error)
 	AddHouse(ctx context.Context, houseType HouseType, capacity int) (*House, error)
 	RemoveHouse(ctx context.Context, houseID int) error
+	SetHouseOpen(ctx context.Context, houseID int, open bool) error
 }
 
 type BookingService struct {
@@ -73,5 +74,16 @@ func (b *BookingService) RemoveHouse(ctx context.Context, houseID int) error {
 
 	}
 
+	return nil
+}
+
+func (b *BookingService) SetHouseOpen(ctx context.Context, houseID int, open bool) error {
+	if houseID <= 0 {
+		return HouseDoesNotExist
+	}
+	err := b.houseRepo.SetHouseOpen(ctx, houseID, open)
+	if err != nil {
+		return fmt.Errorf("set house availability: %w", err)
+	}
 	return nil
 }

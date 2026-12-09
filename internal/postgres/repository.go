@@ -3,6 +3,7 @@ package postgres
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -10,8 +11,10 @@ import (
 	"yumee/booking/internal/booking"
 	"yumee/booking/migrations"
 
+	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
 )
 
@@ -76,6 +79,7 @@ func (r *Repository) AddHouse(ctx context.Context, houseType booking.HouseType, 
 	houseModel := HouseModel{
 		Type:     houseType,
 		Capacity: capacity,
+		Open:     true,
 	}
 
 	if err := r.db.WithContext(ctx).Create(&houseModel).Error; err != nil {
@@ -91,6 +95,10 @@ func (r *Repository) AddHouse(ctx context.Context, houseType booking.HouseType, 
 func (r *Repository) RemoveHouse(ctx context.Context, houseID int) error {
 	result := r.db.WithContext(ctx).Where("id = ?", houseID).Delete(&HouseModel{})
 	if result.Error != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(result.Error, &pgErr) && pgErr.Code == "23503" {
+			return booking.HouseHasReservations
+		}
 		return fmt.Errorf("delete houses: %w", result.Error)
 	}
 
@@ -99,6 +107,29 @@ func (r *Repository) RemoveHouse(ctx context.Context, houseID int) error {
 	}
 
 	return nil
+}
+
+func (r *Repository) SetHouseOpen(ctx context.Context, houseID int, open bool) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var house HouseModel
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&house, houseID).Error; errors.Is(err, gorm.ErrRecordNotFound) {
+			return booking.HouseDoesNotExist
+		} else if err != nil {
+			return err
+		}
+		if !open && house.Open {
+			var count int64
+			if err := tx.Model(&ReservationModel{}).
+				Where("house_id = ? AND status IN ?", houseID, []string{string(booking.Pending), string(booking.Confirmed)}).
+				Count(&count).Error; err != nil {
+				return err
+			}
+			if count > 0 {
+				return booking.HouseHasReservations
+			}
+		}
+		return tx.Model(&house).Update("open", open).Error
+	})
 }
 
 func (r *Repository) GetReservations(ctx context.Context, from time.Time) ([]booking.Reservation, error) {

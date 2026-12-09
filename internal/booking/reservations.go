@@ -35,6 +35,14 @@ type ReservationParams struct {
 type ReservationRepository interface {
 	GetAvailability(ctx context.Context, stay Stay) (Availability, error)
 	CreateReservation(ctx context.Context, params ReservationParams) (*Reservation, error)
+	CancelReservation(ctx context.Context, reservationID int) (*Reservation, error)
+}
+
+func (b *BookingService) CancelReservation(ctx context.Context, reservationID int) (*Reservation, error) {
+	if reservationID <= 0 {
+		return nil, ReservationDoesNotExist
+	}
+	return b.reservationRepo.CancelReservation(ctx, reservationID)
 }
 
 func (b *BookingService) GetAvailability(ctx context.Context, checkIn, checkOut string, guests int) (Availability, error) {

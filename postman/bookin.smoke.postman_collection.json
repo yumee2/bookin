@@ -32,6 +32,10 @@
     {
       "key": "adminTestHouseId",
       "value": ""
+    },
+    {
+      "key": "adminTestReservationId",
+      "value": ""
     }
   ],
   "item": [
@@ -1284,7 +1288,101 @@
           ]
         },
         {
-          "name": "08 - Delete house through legacy route",
+          "name": "08 - Close house with session",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/houses/{{adminTestHouseId}}/close"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Closing house returns 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"House is closed\", () => pm.expect(pm.response.json().open).to.equal(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 - Reopen house with session",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/houses/{{adminTestHouseId}}/open"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Opening house returns 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"House is open\", () => pm.expect(pm.response.json().open).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 - Create admin reservation and confirm immediately",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_type\": \"standard\",\n  \"check_in\": \"2099-12-27\",\n  \"check_out\": \"2099-12-30\",\n  \"guest_count\": 1,\n  \"guest_phone_number\": \"79990000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Admin reservation returns 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { const reservation = pm.response.json(); pm.test(\"Admin reservation is confirmed\", () => pm.expect(reservation.status).to.equal(\"confirmed\")); pm.collectionVariables.set(\"adminTestReservationId\", String(reservation.id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 - Cancel admin reservation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/reservations/{{adminTestReservationId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reservation cancellation returns 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Reservation is cancelled\", () => pm.expect(pm.response.json().status).to.equal(\"cancelled\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 - Delete house through legacy route",
           "request": {
             "method": "DELETE",
             "header": [],

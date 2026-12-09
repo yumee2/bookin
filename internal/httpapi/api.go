@@ -19,6 +19,8 @@ func NewRouter(service Service, adminSessions AdminSessionService) *gin.Engine {
 	legacyAdmin.Use(AdminMiddleware(adminSessions))
 	legacyAdmin.POST("/houses", handler.AddHouse)
 	legacyAdmin.DELETE("/houses/:id", handler.RemoveHouse)
+	legacyAdmin.POST("/houses/:id/open", handler.OpenHouse)
+	legacyAdmin.POST("/houses/:id/close", handler.CloseHouse)
 
 	v1 := r.Group("/api/v1")
 	v1.POST("/admin/session", NewAdminSessionHandler(adminSessions).Create)
@@ -27,7 +29,11 @@ func NewRouter(service Service, adminSessions AdminSessionService) *gin.Engine {
 	adminV1.Use(AdminMiddleware(adminSessions))
 	adminV1.POST("/houses", handler.AddHouse)
 	adminV1.DELETE("/houses/:id", handler.RemoveHouse)
+	adminV1.POST("/houses/:id/open", handler.OpenHouse)
+	adminV1.POST("/houses/:id/close", handler.CloseHouse)
 	reservations := NewReservationHandler(service)
+	adminV1.POST("/admin/reservations", reservations.CreateAdminReservation)
+	adminV1.POST("/admin/reservations/:id/cancel", reservations.CancelReservation)
 	v1.GET("/availability", reservations.GetAvailability)
 	v1.POST("/reservations", reservations.CreateReservation)
 
