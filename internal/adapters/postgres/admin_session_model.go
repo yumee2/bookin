@@ -2,7 +2,7 @@ package postgres
 
 import (
 	"time"
-	"yumee/booking/internal/booking"
+	"yumee/booking/internal/application/adminauth"
 )
 
 type AdminSessionModel struct {
@@ -15,8 +15,8 @@ func (AdminSessionModel) TableName() string {
 	return "sessions"
 }
 
-func toSession(model AdminSessionModel) *booking.Session {
-	return &booking.Session{
+func toSession(model AdminSessionModel) *adminauth.Session {
+	return &adminauth.Session{
 		TokenHash: model.TokenHash,
 		ExpiresAt: model.ExpiresAt,
 		RevokedAt: model.RevokedAt,

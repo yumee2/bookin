@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"yumee/booking/internal/booking"
+	"yumee/booking/internal/application/adminauth"
 
 	"github.com/gin-gonic/gin"
 )
@@ -41,7 +41,7 @@ func (h *AdminSessionHandler) Create(c *gin.Context) {
 
 	token, expiresAt, err := h.service.CreateSession(c.Request.Context(), request.Login, request.Password)
 	if err != nil {
-		if errors.Is(err, booking.InvalidAdminCredentials) {
+		if errors.Is(err, adminauth.ErrInvalidCredentials) {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid credentials"})
 			return
 		}
@@ -51,7 +51,7 @@ func (h *AdminSessionHandler) Create(c *gin.Context) {
 
 	maxAge := int(time.Until(expiresAt).Seconds())
 	if maxAge < 1 {
-		maxAge = int(booking.AdminSessionLifetime.Seconds())
+		maxAge = int(adminauth.SessionLifetime.Seconds())
 	}
 	c.SetSameSite(http.SameSiteStrictMode)
 	c.SetCookie(adminSessionCookieName, token, maxAge, "/", "", c.Request.TLS != nil, true)

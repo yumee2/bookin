@@ -30,6 +30,23 @@ for a house. Resolve those records before restarting; migration never cancels or
 deletes reservations. Startup errors are reported rather than running without
 the constraint. Schema migration is transactional and repeatable.
 
+## Architecture
+
+Bookin is a single-process Go application organized with hexagonal boundaries:
+
+- `cmd/` contains the API and seed entry points and wires dependencies.
+- `internal/domain/` contains business types and domain errors.
+- `internal/application/` contains use cases and the repository ports they need.
+- `internal/adapters/httpapi/` translates HTTP requests and responses to use cases.
+- `internal/adapters/postgres/` implements repository ports and owns GORM models,
+  database setup, and PostgreSQL-specific behavior.
+- `internal/config/` loads environment configuration; `migrations/` holds SQL
+  migrations applied by the PostgreSQL adapter.
+
+The application layer depends on domain types and interfaces. HTTP and
+PostgreSQL adapters depend inward on those interfaces and types. `cmd/api` is
+the composition root that connects the adapters to the application services.
+
 ## Booking rules
 
 - Input dates use `YYYY-MM-DD` and represent calendar dates at the property.
@@ -168,17 +185,5 @@ go test ./...
 go vet ./...
 ```
 
-Service and HTTP tests run without PostgreSQL. Integration tests skip unless
-`TEST_DATABASE_URL` points to a dedicated test database:
-
-```powershell
-$env:TEST_DATABASE_URL = 'postgres://TEST_USER:TEST_PASSWORD@localhost:5432/bookin_test?sslmode=disable'
-go test ./internal/postgres -count=1 -v
-```
-
-Use a role that can create schemas and install `btree_gist` (or install the
-extension first). Each integration test creates and removes its own schema.
-Coverage includes inventory setup, capacities, overlap shapes, adjacent stays,
-cancelled/pending statuses, fragmented availability, simultaneous allocation
-across four small houses and one big house, and simultaneous direct inserts
-against the exclusion constraint.
+`go test ./...` runs the tests currently checked into the repository. There are
+not yet PostgreSQL integration tests for the adapter.

@@ -6,16 +6,17 @@ import (
 	"net/http"
 	"strconv"
 	"time"
-	"yumee/booking/internal/booking"
+	reservationapp "yumee/booking/internal/application/reservation"
+	domain "yumee/booking/internal/domain/reservation"
 
 	"github.com/gin-gonic/gin"
 )
 
 type ReservationService interface {
-	GetAvailability(ctx context.Context, checkIn, checkOut string, guests int) (booking.Availability, error)
-	CreateReservation(ctx context.Context, request booking.ReservationRequest) (*booking.Reservation, error)
-	CancelReservation(ctx context.Context, reservationID int) (*booking.Reservation, error)
-	ListReservations(ctx context.Context, params booking.ReservationListParams) (*booking.ReservationList, error)
+	GetAvailability(ctx context.Context, checkIn, checkOut string, guests int) (domain.Availability, error)
+	Create(ctx context.Context, input reservationapp.CreateInput) (*domain.Reservation, error)
+	Cancel(ctx context.Context, reservationID int) (*domain.Reservation, error)
+	List(ctx context.Context, params reservationapp.ListInput) (*reservationapp.ListResult, error)
 }
 
 type ReservationHandler struct {
@@ -56,12 +57,12 @@ func (h *ReservationHandler) ListReservations(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "offset must be a non-negative integer"})
 		return
 	}
-	result, err := h.service.ListReservations(c.Request.Context(), booking.ReservationListParams{
+	result, err := h.service.List(c.Request.Context(), reservationapp.ListInput{
 		Status: c.Query("status"), HouseID: houseID, From: c.Query("from"), To: c.Query("to"),
 		Limit: limit, Offset: offset,
 	})
 	if err != nil {
-		if errors.Is(err, booking.InvalidReservationQuery) {
+		if errors.Is(err, domain.ErrInvalidQuery) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		} else {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "could not list reservations"})
@@ -87,12 +88,21 @@ func queryInt(c *gin.Context, key string, defaultValue int) (int, error) {
 
 func (h *ReservationHandler) CreateReservation(c *gin.Context) {
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 16*1024)
-	var request booking.ReservationRequest
+	var request struct {
+		HouseType        string `json:"house_type"`
+		CheckIn          string `json:"check_in"`
+		CheckOut         string `json:"check_out"`
+		GuestCount       int    `json:"guest_count"`
+		GuestPhoneNumber string `json:"guest_phone_number"`
+	}
 	if err := c.ShouldBindJSON(&request); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid reservation JSON"})
 		return
 	}
-	reservation, err := h.service.CreateReservation(c.Request.Context(), request)
+	reservation, err := h.service.Create(c.Request.Context(), reservationapp.CreateInput{
+		HouseType: request.HouseType, CheckIn: request.CheckIn, CheckOut: request.CheckOut,
+		GuestCount: request.GuestCount, GuestPhoneNumber: request.GuestPhoneNumber,
+	})
 	if err != nil {
 		writeReservationError(c, err)
 		return
@@ -108,12 +118,12 @@ func (h *ReservationHandler) CancelReservation(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "id must be > 0"})
 		return
 	}
-	reservation, err := h.service.CancelReservation(c.Request.Context(), id)
+	reservation, err := h.service.Cancel(c.Request.Context(), id)
 	if err != nil {
 		switch {
-		case errors.Is(err, booking.ReservationDoesNotExist):
+		case errors.Is(err, domain.ErrDoesNotExist):
 			c.JSON(http.StatusNotFound, gin.H{"error": "Reservation not found"})
-		case errors.Is(err, booking.InvalidReservationTransition):
+		case errors.Is(err, domain.ErrInvalidTransition):
 			c.JSON(http.StatusConflict, gin.H{"error": "Reservation status does not allow cancellation"})
 		default:
 			writeReservationError(c, err)
@@ -123,11 +133,11 @@ func (h *ReservationHandler) CancelReservation(c *gin.Context) {
 	writeReservation(c, http.StatusOK, reservation)
 }
 
-func writeReservation(c *gin.Context, status int, reservation *booking.Reservation) {
+func writeReservation(c *gin.Context, status int, reservation *domain.Reservation) {
 	c.JSON(status, reservationJSON(reservation))
 }
 
-func reservationJSON(reservation *booking.Reservation) gin.H {
+func reservationJSON(reservation *domain.Reservation) gin.H {
 	// Stay dates are calendar dates; audit timestamps are UTC instants.
 	return gin.H{
 		"id": reservation.ID, "house_id": reservation.HouseID,
@@ -139,10 +149,10 @@ func reservationJSON(reservation *booking.Reservation) gin.H {
 
 func writeReservationError(c *gin.Context, err error) {
 	switch {
-	case errors.Is(err, booking.InvalidReservationData):
+	case errors.Is(err, domain.ErrInvalidData):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-	case errors.Is(err, booking.NoHouseAvailable):
-		c.JSON(http.StatusConflict, gin.H{"error": booking.NoHouseAvailable.Error()})
+	case errors.Is(err, domain.ErrNoHouseAvailable):
+		c.JSON(http.StatusConflict, gin.H{"error": domain.ErrNoHouseAvailable.Error()})
 	default:
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not process reservation request"})
 	}

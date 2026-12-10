@@ -5,15 +5,10 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-type Service interface {
-	HouseService
-	ReservationService
-}
-
 // NewRouter registers the booking API and the original house routes.
-func NewRouter(service Service, adminSessions AdminSessionService) *gin.Engine {
+func NewRouter(houseService HouseService, reservationService ReservationService, adminSessions AdminSessionService) *gin.Engine {
 	r := gin.Default()
-	handler := NewHouseHandler(service)
+	handler := NewHouseHandler(houseService)
 	r.GET("/houses", handler.GetHouses)
 	legacyAdmin := r.Group("")
 	legacyAdmin.Use(AdminMiddleware(adminSessions))
@@ -31,7 +26,7 @@ func NewRouter(service Service, adminSessions AdminSessionService) *gin.Engine {
 	adminV1.DELETE("/houses/:id", handler.RemoveHouse)
 	adminV1.POST("/houses/:id/open", handler.OpenHouse)
 	adminV1.POST("/houses/:id/close", handler.CloseHouse)
-	reservations := NewReservationHandler(service)
+	reservations := NewReservationHandler(reservationService)
 	adminV1.POST("/admin/reservations", reservations.CreateAdminReservation)
 	adminV1.POST("/admin/reservations/:id/cancel", reservations.CancelReservation)
 	adminV1.GET("/admin/reservations", reservations.ListReservations)

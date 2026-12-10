@@ -1,4 +1,4 @@
-package booking
+package adminauth
 
 import (
 	"context"
@@ -12,72 +12,61 @@ import (
 	"time"
 )
 
-const AdminSessionLifetime = 7 * 24 * time.Hour
-
-type AdminSessionRepository interface {
+type Repository interface {
 	StoreSession(ctx context.Context, session Session) error
 	FindSession(ctx context.Context, tokenHash string) (*Session, error)
 }
 
-type AdminSessionService struct {
-	repository    AdminSessionRepository
+type Service struct {
+	repository    Repository
 	adminLogin    string
 	adminPassword string
 }
 
-func NewAdminSessionService(repository AdminSessionRepository, adminLogin, adminPassword string) *AdminSessionService {
-	return &AdminSessionService{
-		repository:    repository,
-		adminLogin:    adminLogin,
-		adminPassword: adminPassword,
-	}
+func NewService(repository Repository, adminLogin, adminPassword string) *Service {
+	return &Service{repository: repository, adminLogin: adminLogin, adminPassword: adminPassword}
 }
 
-// CreateSession checks the configured admin credentials and stores a hash of a new token.
-func (s *AdminSessionService) CreateSession(ctx context.Context, login, password string) (string, time.Time, error) {
+func (s *Service) CreateSession(ctx context.Context, login, password string) (string, time.Time, error) {
 	loginMatches := constantTimeEqual(login, s.adminLogin)
 	passwordMatches := constantTimeEqual(password, s.adminPassword)
 	if loginMatches != 1 || passwordMatches != 1 {
-		return "", time.Time{}, InvalidAdminCredentials
+		return "", time.Time{}, ErrInvalidCredentials
 	}
-
 	tokenBytes := make([]byte, 32)
 	if _, err := rand.Read(tokenBytes); err != nil {
 		return "", time.Time{}, fmt.Errorf("generate admin session token: %w", err)
 	}
 	token := base64.RawURLEncoding.EncodeToString(tokenBytes)
 	tokenHash := sha256.Sum256([]byte(token))
-	expiresAt := time.Now().Add(AdminSessionLifetime)
+	expiresAt := time.Now().Add(SessionLifetime)
 	if err := s.repository.StoreSession(ctx, Session{
 		TokenHash: hex.EncodeToString(tokenHash[:]),
 		ExpiresAt: expiresAt,
 	}); err != nil {
 		return "", time.Time{}, fmt.Errorf("store admin session: %w", err)
 	}
-
 	return token, expiresAt, nil
 }
 
-// ValidateSessionToken checks that a raw cookie token maps to a live session.
-func (s *AdminSessionService) ValidateSessionToken(ctx context.Context, token string) error {
+func (s *Service) ValidateSessionToken(ctx context.Context, token string) error {
 	if len(token) != 43 {
-		return SessionNotFound
+		return ErrSessionNotFound
 	}
 	decodedToken, err := base64.RawURLEncoding.Strict().DecodeString(token)
 	if err != nil || len(decodedToken) != 32 {
-		return SessionNotFound
+		return ErrSessionNotFound
 	}
-
 	tokenHash := sha256.Sum256([]byte(token))
 	session, err := s.repository.FindSession(ctx, hex.EncodeToString(tokenHash[:]))
 	if err != nil {
-		if errors.Is(err, SessionNotFound) {
-			return SessionNotFound
+		if errors.Is(err, ErrSessionNotFound) {
+			return ErrSessionNotFound
 		}
 		return fmt.Errorf("find admin session: %w", err)
 	}
 	if session.RevokedAt != nil || !time.Now().Before(session.ExpiresAt) {
-		return SessionNotFound
+		return ErrSessionNotFound
 	}
 	return nil
 }

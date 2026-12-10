@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"yumee/booking/internal/booking"
+	"yumee/booking/internal/application/adminauth"
 
 	"github.com/gin-gonic/gin"
 )
@@ -20,7 +20,7 @@ func AdminMiddleware(sessions AdminSessionService) gin.HandlerFunc {
 		}
 
 		if err := sessions.ValidateSessionToken(c.Request.Context(), token); err != nil {
-			if errors.Is(err, booking.SessionNotFound) {
+			if errors.Is(err, adminauth.ErrSessionNotFound) {
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "admin authentication required"})
 			} else {
 				c.JSON(http.StatusInternalServerError, gin.H{"error": "could not validate admin session"})

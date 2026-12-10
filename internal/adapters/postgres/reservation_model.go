@@ -2,7 +2,7 @@ package postgres
 
 import (
 	"time"
-	"yumee/booking/internal/booking"
+	"yumee/booking/internal/domain/reservation"
 )
 
 type ReservationModel struct {
@@ -23,15 +23,15 @@ func (ReservationModel) TableName() string {
 	return "reservations"
 }
 
-func toReservation(reservationModel ReservationModel) booking.Reservation {
-	return booking.Reservation{
+func toReservation(reservationModel ReservationModel) reservation.Reservation {
+	return reservation.Reservation{
 		ID:               reservationModel.ID,
 		HouseID:          reservationModel.HouseID,
 		GuestPhoneNumber: reservationModel.GuestPhoneNumber,
 		CheckIn:          reservationModel.CheckIn,
 		CheckOut:         reservationModel.CheckOut,
 		GuestCount:       reservationModel.GuestCount,
-		Status:           booking.ReservationStatus(reservationModel.Status),
+		Status:           reservation.Status(reservationModel.Status),
 		CreatedAt:        reservationModel.CreatedAt,
 		UpdatedAt:        reservationModel.UpdatedAt,
 	}
