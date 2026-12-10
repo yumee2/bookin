@@ -9,14 +9,6 @@ import (
 func NewRouter(houseService HouseService, reservationService ReservationService, adminSessions AdminSessionService) *gin.Engine {
 	r := gin.Default()
 	handler := NewHouseHandler(houseService)
-	r.GET("/houses", handler.GetHouses)
-	legacyAdmin := r.Group("")
-	legacyAdmin.Use(AdminMiddleware(adminSessions))
-	legacyAdmin.POST("/houses", handler.AddHouse)
-	legacyAdmin.DELETE("/houses/:id", handler.RemoveHouse)
-	legacyAdmin.POST("/houses/:id/open", handler.OpenHouse)
-	legacyAdmin.POST("/houses/:id/close", handler.CloseHouse)
-
 	v1 := r.Group("/api/v1")
 	v1.POST("/admin/session", NewAdminSessionHandler(adminSessions).Create)
 	v1.GET("/houses", handler.GetHouses)

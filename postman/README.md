@@ -10,8 +10,8 @@ postman collection run postman/bookin.smoke.postman_collection.json -i 'Smoke an
 The API must be running. The collection defaults to `http://localhost:8080`;
 override it with `--env-var 'baseUrl=http://localhost:8081'` when needed.
 
-The **Smoke and validation** folder's 26 requests check house listing and its legacy alias, availability for
-different guest counts, invalid dates and guest counts, and rejected reservation
+The **Smoke and validation** folder's 25 requests check house listing,
+availability for different guest counts, invalid dates and guest counts, and rejected reservation
 payloads. Assertions check HTTP status, JSON responses, capacity bounds, error
 messages, and unchanged availability after rejected reservations.
 
@@ -61,10 +61,10 @@ collection contains blank defaults only, and Postman does not load the project's
 `.env` file. Clear Postman's cookie jar for the API host before running so the
 unauthenticated requests start without a session.
 
-The 13 requests check unauthenticated create/delete requests on both route
-prefixes, reject incorrect credentials, verify that valid credentials set the
-HttpOnly session cookie, list reservations, close and reopen a house, create and
-cancel an admin reservation, and delete the test house. The folder creates and
+The 11 requests check unauthenticated create/delete requests on versioned routes,
+reject incorrect credentials, verify that valid credentials set the HttpOnly
+session cookie, list reservations, close and reopen a house, create and cancel
+an admin reservation, and delete the test house. The folder creates and
 removes one standard house, leaves a cancelled reservation and a seven-day
 session record in the database, so use a dedicated test database.
 

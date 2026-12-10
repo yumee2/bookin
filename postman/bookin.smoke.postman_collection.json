@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Bookin - API checks",
-    "description": "Smoke and validation checks plus booking lifecycle and admin authorization folders. Use a dedicated test database. Booking lifecycle creates three confirmed test reservations. Admin authorization creates and deletes one test house and creates a seven-day admin session. Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment before running the admin folder. Admin authorization includes a filtered admin reservation listing.",
+    "description": "Smoke and validation checks plus booking lifecycle and admin authorization folders. Use a dedicated test database. Booking lifecycle creates three confirmed test reservations. Admin authorization lists reservations, manages a test house, creates and cancels an admin reservation, and creates a seven-day admin session. Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment before running the admin folder. Admin authorization includes a filtered admin reservation listing.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -41,7 +41,7 @@
   "item": [
     {
       "name": "Smoke and validation",
-      "description": "Original 26 requests: reads and invalid reservation payloads.",
+      "description": "Smoke and validation: 25 requests covering house listing, availability, validation errors, and rejected reservation payloads.",
       "item": [
         {
           "name": "List houses",
@@ -60,28 +60,6 @@
                   "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"House inventory shape\", () => { const houses = pm.response.json(); pm.expect(houses).to.be.an(\"array\"); houses.forEach(h => { pm.expect(h.id).to.be.a(\"number\").above(0); pm.expect(h.type).to.be.oneOf([\"standard\", \"big\"]); pm.expect(h.capacity).to.be.a(\"number\").above(0); }); });",
                   "pm.collectionVariables.set(\"inventory\", JSON.stringify(pm.response.json()));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Legacy house route matches",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/houses"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
-                  "pm.test(\"House inventory shape\", () => { const houses = pm.response.json(); pm.expect(houses).to.be.an(\"array\"); houses.forEach(h => { pm.expect(h.id).to.be.a(\"number\").above(0); pm.expect(h.type).to.be.oneOf([\"standard\", \"big\"]); pm.expect(h.capacity).to.be.a(\"number\").above(0); }); });",
-                  "pm.test(\"Route aliases match\", () => pm.expect(pm.response.json()).to.deep.equal(JSON.parse(pm.collectionVariables.get(\"inventory\"))));"
                 ]
               }
             }
@@ -1047,7 +1025,7 @@
     },
     {
       "name": "Admin authorization",
-      "description": "Set ADMIN_LOGIN and ADMIN_PASSWORD in a local Postman environment. Clear the cookie jar before running so unauthenticated checks start without a session. Creates and deletes one test house; a seven-day session record remains.",
+      "description": "Eleven requests verify unauthenticated access rejection, admin login, reservation listing, house open/close, admin reservation creation/cancellation, and house deletion through versioned routes.",
       "item": [
         {
           "name": "01 - Reject unauthenticated v1 house create",
@@ -1104,61 +1082,7 @@
           ]
         },
         {
-          "name": "03 - Reject unauthenticated legacy house create",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/houses",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"type\": \"standard\",\n  \"capacity\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Unauthenticated legacy house creation returns 401\", () => pm.response.to.have.status(401));",
-                  "pm.test(\"Error response is generic\", () => pm.expect(pm.response.json().error).to.equal(\"admin authentication required\"));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "04 - Reject unauthenticated legacy house delete",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/houses/2147483647"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Unauthenticated legacy house deletion returns 401\", () => pm.response.to.have.status(401));",
-                  "pm.test(\"Error response is generic\", () => pm.expect(pm.response.json().error).to.equal(\"admin authentication required\"));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "05 - Reject invalid admin credentials",
+          "name": "03 - Reject invalid admin credentials",
           "request": {
             "method": "POST",
             "header": [
@@ -1205,7 +1129,7 @@
           ]
         },
         {
-          "name": "06 - Log in as admin",
+          "name": "04 - Log in as admin",
           "request": {
             "method": "POST",
             "header": [
@@ -1254,7 +1178,7 @@
           ]
         },
         {
-          "name": "07 - List reservations with session",
+          "name": "05 - List reservations with session",
           "request": {
             "method": "GET",
             "header": [],
@@ -1262,7 +1186,7 @@
           }
         },
         {
-          "name": "08 - Create house with session",
+          "name": "06 - Create house with session",
           "request": {
             "method": "POST",
             "header": [
@@ -1296,7 +1220,7 @@
           ]
         },
         {
-          "name": "09 - Close house with session",
+          "name": "07 - Close house with session",
           "request": {
             "method": "POST",
             "header": [],
@@ -1316,7 +1240,7 @@
           ]
         },
         {
-          "name": "10 - Reopen house with session",
+          "name": "08 - Reopen house with session",
           "request": {
             "method": "POST",
             "header": [],
@@ -1336,7 +1260,7 @@
           ]
         },
         {
-          "name": "11 - Create admin reservation and confirm immediately",
+          "name": "09 - Create admin reservation and confirm immediately",
           "request": {
             "method": "POST",
             "header": [
@@ -1370,7 +1294,7 @@
           ]
         },
         {
-          "name": "12 - Cancel admin reservation",
+          "name": "10 - Cancel admin reservation",
           "request": {
             "method": "POST",
             "header": [],
@@ -1390,11 +1314,11 @@
           ]
         },
         {
-          "name": "13 - Delete house through legacy route",
+          "name": "11 - Delete house through v1 route",
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/houses/{{adminTestHouseId}}"
+            "url": "{{baseUrl}}/api/v1/houses/{{adminTestHouseId}}"
           },
           "event": [
             {
@@ -1402,7 +1326,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Authenticated legacy house deletion returns 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Authenticated v1 house deletion returns 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"House is reported deleted\", () => pm.expect(pm.response.json().status).to.equal(\"deleted\"));"
                 ]
               }

@@ -131,9 +131,9 @@ Errors use `{"error":"..."}` with these statuses:
 
 ### Houses and access
 
-House reads are public. House creation, deletion, and open/close actions require
-an admin session on both the original routes and their `/api/v1` equivalents.
-House creation accepts
+House reads at `/api/v1/houses` are public. House creation, deletion, and
+open/close actions use `/api/v1/houses` and require an admin session. The former
+unversioned `/houses` routes have been removed. House creation accepts
 `{"type":"standard","capacity":4}` or `{"type":"big","capacity":8}`.
 New houses are open by default. Closed houses do not appear in availability and
 cannot receive reservations. A house with pending or confirmed reservations
